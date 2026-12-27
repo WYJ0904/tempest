@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "tempest",
+  "version": "1.0.0",
+  "name": "Tempest",
+  "description": "Local volumetric storms, wind and tidal surges",
+  "environment": "*",
+  "entrypoints": {"main":["tempest.Tempest"],"client":["tempest.WeatherView"]},
+  "mixins": [{"config":"tempest.mixins.json","environment":"client"}],
+  "depends":{"minecraft":"26.4.1","java":">=25","fabricloader":">=0.20.1","fabric-api":">=0.170.0"}
+}

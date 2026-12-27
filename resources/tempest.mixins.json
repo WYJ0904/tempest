@@ -1,0 +1,1 @@
+{"required":true,"package":"tempest.mixin","compatibilityLevel":"JAVA_25","client":["WeatherPass"],"injectors":{"defaultRequire":1}}
