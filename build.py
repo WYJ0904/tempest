@@ -39,4 +39,8 @@ def build(root,output,extra=()):
             for f in folder.rglob('*'):
                 if f.is_file(): z.write(f,f.relative_to(folder))
     print(output)
-if __name__=='__main__': build(BASE,BASE/'Tempest-1.0.0.jar')
+if __name__=='__main__':
+    import sys
+    build(BASE,BASE/'Tempest-1.0.0.jar')
+    if '--qa' in sys.argv:
+        build(BASE/'qa',BASE/'build/tempest-lab.jar')

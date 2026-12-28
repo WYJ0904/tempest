@@ -1,6 +1,6 @@
 # Tempest 1.0.0
 
-项目针对 Windows 上 Minecraft Java 26.4.1 的未混淆类名构建。Java 25，Fabric Loader 0.20.1，Fabric API 0.170.0+26.4.1。构建只读取本机版本描述、游戏 JAR、依赖库和 Fabric API 的内嵌模块。没有下载脚本，无需 Gradle。测试配置见交付目录的中文操作说明和性能报告。
+项目针对 Windows 上 Minecraft Java 26.4.1 的未混淆类名构建。Java 25，Fabric Loader 0.20.1，Fabric API 0.170.0+26.4.1。构建只读取本机版本描述、游戏 JAR、依赖库和 Fabric API 的内嵌模块。没有下载脚本，无需 Gradle。测试配置见 [PLAY.md](PLAY.md)。
 
 ## 本机构建
 
@@ -35,3 +35,7 @@ build/classes 为本项目的构建缓存，重建会清空其中的文件。结
 在独立且可丢弃的主世界，执行 /tempest demo，分别触发四种天气。验证 /tempest stop 清除效果、换档生效、参数越界被拒、退出重进默认不续播事件。地面实体对照可用 /tempest damage 0 和 /tempest damage 1。避免在重要存档内测试破坏。内部录屏控制器独立于本项目，发行构件不读取外部控制文件。
 
 源码均为本项目实现。未分发 Minecraft、Fabric、Iris、Sodium、Littoral 的程序或素材。
+
+## 隔离测试
+
+`py -3 build.py --qa` 附加生成 `build/tempest-lab.jar`。仅在全新、隔离、不联机的测试实例安装它和主模组。测试工具会自动创建或打开 Lab 世界，读取工作目录中的 `do.txt`，执行其中的本地游戏命令并删除该指令文件。仅使用自己准备的指令，例如单行 `tempest demo`，结束时用 `tempest stop`。不要导入他人的指令文件。详细命令见 [PLAY.md](PLAY.md)。
